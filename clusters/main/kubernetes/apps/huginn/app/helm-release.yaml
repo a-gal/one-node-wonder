@@ -48,8 +48,8 @@ spec:
                 DATABASE_ADAPTER: postgresql
                 DATABASE_HOST: '{{ .Values.dependencies.postgresql.depconfig.creds.plainhost | trimAll "\"" }}'
                 DATABASE_PORT: 5432
-                DATABASE_NAME: "{{ .Values.dependencies.postgresql.depConfig.postgresqlUsername }}"
-                DATABASE_USERNAME: "{{ .Values.dependencies.postgresql.depConfig.postgresqlDatabase }}"
+                DATABASE_USERNAME: "{{ .Values.dependencies.postgresql.depConfig.postgresqlUsername }}"
+                DATABASE_NAME: "{{ .Values.dependencies.postgresql.depConfig.postgresqlDatabase }}"
                 DATABASE_PASSWORD:
                   secretKeyRef:
                     expandObjectName: false
