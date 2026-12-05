@@ -46,11 +46,11 @@ spec:
               env: &huginn-env
                 DOMAIN: huginn.${BASE_DOMAIN}
                 DATABASE_ADAPTER: postgresql
-                DATABASE_HOST: "{{ .Values.cnpg.main.creds.host }}"
+                DATABASE_HOST: "{{ .Values.dependencies.postgresql.depConfig.creds.host }}"
                 DATABASE_PORT: 5432
-                DATABASE_NAME: "{{ .Values.cnpg.main.database }}"
-                DATABASE_USERNAME: "{{ .Values.cnpg.main.user }}"
-                DATABASE_PASSWORD: "{{ .Values.cnpg.main.creds.password }}"
+                DATABASE_NAME: "{{ .Values.dependencies.postgresql.depConfig.postgresqlUsername }}"
+                DATABASE_USERNAME: "{{ .Values.dependencies.postgresql.depConfig.postgresqlDatabase }}"
+                DATABASE_PASSWORD: "{{ .Values.dependencies.postgresql.depConfig.creds.password }}"
                 DO_NOT_CREATE_DATABASE: "true"
 
                 # non-chart values?
