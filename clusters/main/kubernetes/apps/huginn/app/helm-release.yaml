@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 21.3.8
+      version: 22.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -118,27 +118,30 @@ spec:
             port: 3000
             protocol: http
             targetSelector: main
-    cnpg:
-      main:
+    dependencies:
+      postgresql:
         enabled: true
-        cluster:
-          storage:
-            size: 2Gi
-            storageClass: longhorn-cnpg
-          walStorage:
-            size: 5Gi
-            storageClass: longhorn-cnpg
-        pgVersion: 16
-        user: huginn
-        database: huginn_production
-        # non-chart values
-        mode: recovery
-        backups:
-          enabled: true
-          revision: "1"
-          credentials: backup-cnpg
-        recovery:
-          credentials: backup-cnpg
+        operator:
+          pgVersion: 16
+          cluster:
+            storage:
+              size: 2Gi
+              storageClass: longhorn-cnpg
+            walStorage:
+              size: 5Gi
+              storageClass: longhorn-cnpg
+          # non-chart values
+          mode: recovery
+          backups:
+            enabled: true
+            revision: "1"
+            credentials: backup-cnpg
+          recovery:
+            credentials: backup-cnpg
+          # /non-chart values
+        depConfig:
+          postgresqlUsername: huginn
+          postgresqlDatabase: huginn_production
 
     ingress:
       main:
