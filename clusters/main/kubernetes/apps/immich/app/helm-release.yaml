@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: immich
-      version: 35.7.12
+      version: 36.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -127,16 +127,18 @@ spec:
             main: {}
           microservices:
             microservices: {}
-    cnpg:
-      main:
-        mode: recovery
-        backups:
-          enabled: true
-          revision: "3"
-          credentials: backup-cnpg
-        recovery:
-          revision: "2"
-          credentials: backup-cnpg
+    dependencies:
+      postgresql:
+        operator:
+          pgVersion: 16
+          mode: recovery
+          backups:
+            enabled: true
+            revision: "3"
+            credentials: backup-cnpg
+          recovery:
+            revision: "2"
+            credentials: backup-cnpg
     resources:
       limits:
         cpu: 8000m
