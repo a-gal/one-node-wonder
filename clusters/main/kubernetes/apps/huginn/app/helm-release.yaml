@@ -126,7 +126,6 @@ spec:
       postgresql:
         enabled: true
         operator:
-          pgVersion: 16
           cluster:
             storage:
               size: 2Gi
