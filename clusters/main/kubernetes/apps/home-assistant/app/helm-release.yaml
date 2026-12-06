@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: home-assistant
-      version: 32.2.8
+      version: 33.0.1
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -73,21 +73,27 @@ spec:
         size: 20Gi
         readOnly: false
         mountPath: /media
-    cnpg:
-      main:
-        mode: recovery
-        backups:
-          enabled: true
-          revision: "2"
-          credentials: backup-cnpg
-        recovery:
-          credentials: backup-cnpg
-          revision: "1"
-        cluster:
-          storage:
-            size: "20Gi"
-          walStorage:
-            size: "20Gi"
+    dependencies:
+      postgresql:
+        enabled: true
+        operator:
+          pgVersion: 16
+          mode: recovery
+          backups:
+            enabled: true
+            revision: "2"
+            credentials: backup-cnpg
+          recovery:
+            credentials: backup-cnpg
+            revision: "1"
+          cluster:
+            storage:
+              size: "20Gi"
+              storageClass: longhorn-cnpg
+            walStorage:
+              size: "20Gi"
+              storageClass: longhorn-cnpg
+
     ingress:
       main:
         enabled: true
