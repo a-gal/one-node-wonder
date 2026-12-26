@@ -12,7 +12,7 @@ resources:
   - node-red/ks.yaml
   - prowlarr/ks.yaml
   - three-x/ks.yaml
-  - immich/ks.yaml
+#  - immich/ks.yaml
   - czkawka/ks.yaml
   - syncthing/ks.yaml
   - satisfactory/ks.yaml
