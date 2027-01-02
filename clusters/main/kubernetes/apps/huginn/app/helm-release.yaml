@@ -20,7 +20,7 @@ spec:
     image:
       repository: ghcr.io/huginn/huginn-single-process
       pullPolicy: IfNotPresent
-      tag: latest@sha256:46e25d2d5290dd0de19e350fbaadd114f83051336c7556be91355bfb8b29a488
+      tag: latest@sha256:572e62648d29b25f9f2f35662ac994073d203a28ca6a4f4bb2a76ea54125a2fb
     credentials:
       backup-cnpg:
         accessKey: ${VOLSYNC_ACCESS_KEY}
